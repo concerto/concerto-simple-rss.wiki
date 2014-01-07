@@ -1,4 +1,4 @@
-Sort of...  The Display Format of XSLT will allow you to specify an XSL Transformation to apply to the entirety of the RSS XML that comes back.  This provides for very powerful manipulation of the feed.  
+The Display Format of XSLT allows users to specify an XSL Transformation to apply to the entirety of the RSS XML that comes back.  This provides for very powerful manipulation of the feed.  
 
 For a simple example, consider that we want to show the time for sunrise and sunset along with the current weather conditions.  If we specify an RSS feed of `http://weather.yahooapis.com/forecastrss?w=2508215`, and a display format of XSLT, we can then use this xsl in the XLS Tranform field to get what we want.  We could just as easily get the wind chill, speed, direction, humidity, barometric pressure, etc.
 
