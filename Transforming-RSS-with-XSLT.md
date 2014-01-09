@@ -67,3 +67,10 @@ Or, lets say that you want the first 10 top stories from CNN as individual piece
 </xsl:stylesheet>
 ```
 Each node found matching the XPath `//content-item` in the resulting transformation will become a separate piece of content.  If the resulting transformation does not contain any `content-item` nodes, or if it cannot be parsed as valid xml, then it will be treated as a single piece of content.
+
+Don't want the feedflare links to show with your news items?  Just import a custom template that includes a css file that contains:
+```
+content-item div.feedflare {
+  display:none;
+}
+```
