@@ -66,3 +66,4 @@ Or, lets say that you want the first 10 top stories from CNN as individual piece
   </xsl:template>
 </xsl:stylesheet>
 ```
+Each node found matching the XPath `//content-item` in the resulting transformation will become a separate piece of content.  If the resulting transformation does not contain any `content-item` nodes, or if it cannot be parsed as valid xml, then it will be treated as a single piece of content.
