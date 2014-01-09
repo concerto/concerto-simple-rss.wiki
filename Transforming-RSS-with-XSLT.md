@@ -47,3 +47,22 @@ xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 </xsl:stylesheet>
 
 ```
+
+Or, lets say that you want the first 10 top stories from CNN as individual pieces of content.  Your feed would be `http://rss.cnn.com/rss/cnn_topstories.rss` and your XSL would look like this:
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:output method="html"/>
+  <xsl:template match="/">
+    <xsl:apply-templates select="//item[position() &lt; 11]"/>
+  </xsl:template>
+
+  <xsl:template match="item">
+    <content-item>
+      <h1><xsl:value-of select="title"/></h1>
+      <p><xsl:value-of disable-output-escaping="yes" select="description"/></p>
+    </content-item>
+  </xsl:template>
+</xsl:stylesheet>
+```
