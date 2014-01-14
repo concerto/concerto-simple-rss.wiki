@@ -74,3 +74,37 @@ content-item div.feedflare {
   display:none;
 }
 ```
+
+## Replacing content
+You can use the external function `replace` that we've provided to perform a search and replace with regular expressions.  For example, lets say that you want to show the Merriam Webster's Word of the Day.  Unfortunately is contains some `<font ...></font>` tags that we want to strip out.  Here's how you would do it:
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="1.0" 
+   xmlns:xsl="http://www.w3.org/1999/XSL/Transform" 
+   xmlns:fn="http://concerto.functions" 
+   exclude-result-prefixes="fn">
+<xsl:output method="html"/>
+  <xsl:template match="/">
+    <xsl:apply-templates select="//item[position() = 1]"/>
+  </xsl:template>
+
+  <xsl:template match="item">
+    <content-item>
+      <h1><xsl:value-of select="title"/></h1>
+      <xsl:value-of disable-output-escaping="yes" 
+         select="fn:replace(description, '&lt;font .*?&gt;|&lt;/font&gt;', '')"/>
+    </content-item>
+  </xsl:template>
+</xsl:stylesheet>
+```
+Note the following details:
+
+1. We've added a namespace to isolate our custom function `xmlns:fn="http://concerto.functions"`.  This is required to use it.
+2. We exclude the namespace prefix from the output-- this isn't required `exclude-result-prefixes="fn"`.
+3. We use the namespace when we invoke the function `select="fn:replace(...`
+4. We use entities in the regular expression when it would offend the xml parsing (ie. we're looking for `<font ...>` but we tell it to look for `&lt;font ...&gt;`
+
+We currently only provide this one xsl external function.  If you really need another one, create an issue in GitHub and we will look into it.
+
+## Troubleshooting your XSL
+Try an online XML/XSL parser like the one at w3schools.com.  You can also look in the log file, there should be more detailed messages about any parsing problems that may be occurring.
