@@ -106,5 +106,41 @@ Note the following details:
 
 We currently only provide this one xsl external function.  If you really need another one, create an issue in GitHub and we will look into it.
 
+## Header (Summary or Grouping) Layout
+Let's say that you want to group your calendar items in a summary type view of three per page and you only want three pages of them.  This is the XSL that you would use.
+
+```
+<xsl:stylesheet 
+  xmlns:xsl="http://www.w3.org/1999/XSL/Transform" 
+  xmlns:ff="http://www.w3.org/2005/Atom" 
+  xmlns:fn="http://concerto.functions" 
+  version="1.0" 
+  exclude-result-prefixes="fn">
+
+  <xsl:output method="html"/>
+  <xsl:param name="group-size" select="3"/>
+  <xsl:param name="limit" select="9"/>
+
+  <xsl:template match="/">
+    <xsl:apply-templates select="//ff:entry[position() &lt;= $limit and (position() mod $group-size) = 1]"/>
+  </xsl:template>
+  
+  <xsl:template match="ff:entry">
+    <content-item>
+      <xsl:for-each select=". | following-sibling::ff:entry[position() &lt; $group-size]">
+        <h1>
+          <xsl:value-of select="ff:title"/>
+        </h1>
+        <p>
+          <xsl:value-of disable-output-escaping="yes" select="fn:replace(ff:content, 'Event Status: confirmed|When: ', '')"/>
+        </p>
+      </xsl:for-each>
+      </content-item>
+  </xsl:template>
+</xsl:stylesheet>
+```
+
+Note that the `group-size` is set to the number per page and the `limit` is a multiple of that which determines how many pages there are.
+
 ## Troubleshooting your XSL
 Try an online XML/XSL parser like the one at w3schools.com.  You can also look in the log file, there should be more detailed messages about any parsing problems that may be occurring.
