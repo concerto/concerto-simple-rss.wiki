@@ -2,7 +2,7 @@ The Display Format of XSLT allows users to specify an XSL Transformation to appl
 
 For a simple example, consider that we want to show the time for sunrise and sunset along with the current weather conditions.  If we specify an RSS feed of `http://weather.yahooapis.com/forecastrss?w=2508215`, and a display format of XSLT, we can then use this xsl in the XLS Tranform field to get what we want.  We could just as easily get the wind chill, speed, direction, humidity, barometric pressure, etc.
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
  xmlns:yweather="http://xml.weather.yahoo.com/ns/rss/1.0" version="1.0">
@@ -22,7 +22,7 @@ Or perhaps you want a more abbreviated weather status (two lines of text), along
 * Temperature: 1.1°F | Humidity: 84% | Pressure: 30.03in (Rising) | Conditions: Light Snow | Wind Direction: North | Wind Speed: 1.2mph
 * Winter Storm Warning for Rensselaer County in effect until 10:00 AM EST on January 03, 2014
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <xsl:stylesheet version="1.0"
 xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
@@ -50,7 +50,7 @@ xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 
 Or, lets say that you want the first 10 top stories from CNN as individual pieces of content.  Your feed would be `http://rss.cnn.com/rss/cnn_topstories.rss` and your XSL would look like this:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 <xsl:output method="html"/>
@@ -69,7 +69,7 @@ Or, lets say that you want the first 10 top stories from CNN as individual piece
 Each node found matching the XPath `//content-item` in the resulting transformation will become a separate piece of content.  If the resulting transformation does not contain any `content-item` nodes, or if it cannot be parsed as valid xml, then it will be treated as a single piece of content.
 
 Don't want the feedflare links to show with your news items?  Just import a custom template that includes a css file that contains:
-```
+```css
 content-item div.feedflare {
   display:none;
 }
@@ -77,7 +77,7 @@ content-item div.feedflare {
 
 ## Replacing content
 You can use the external function `replace` that we've provided to perform a search and replace with regular expressions.  For example, lets say that you want to show the Merriam Webster's Word of the Day.  Unfortunately is contains some `<font ...></font>` tags that we want to strip out.  Here's how you would do it:
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <xsl:stylesheet version="1.0" 
    xmlns:xsl="http://www.w3.org/1999/XSL/Transform" 
@@ -109,7 +109,7 @@ We currently only provide this one xsl external function.  If you really need an
 ## Header (Summary or Grouping) Layout
 Let's say that you want to group your calendar items in a summary type view of three per page and you only want three pages of them.  This is the XSL that you would use.
 
-```
+```xml
 <xsl:stylesheet 
   xmlns:xsl="http://www.w3.org/1999/XSL/Transform" 
   xmlns:ff="http://www.w3.org/2005/Atom" 
