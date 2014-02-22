@@ -81,7 +81,7 @@ You can use the external function `replace` that we've provided to perform a sea
 <?xml version="1.0" encoding="UTF-8"?>
 <xsl:stylesheet version="1.0" 
    xmlns:xsl="http://www.w3.org/1999/XSL/Transform" 
-   xmlns:fn="http://concerto.functions" 
+   xmlns:fn="http://schemas.concerto-signage.org/functions" 
    exclude-result-prefixes="fn">
 <xsl:output method="html"/>
   <xsl:template match="/">
@@ -99,7 +99,7 @@ You can use the external function `replace` that we've provided to perform a sea
 ```
 Note the following details:
 
-1. We've added a namespace to isolate our custom function `xmlns:fn="http://concerto.functions"`.  This is required to use it.
+1. We've added a namespace to isolate our custom function `xmlns:fn="http://schemas.concerto-signage.org/functions"`.  This is required to use it.
 2. We exclude the namespace prefix from the output-- this isn't required `exclude-result-prefixes="fn"`.
 3. We use the namespace when we invoke the function `select="fn:replace(...`
 4. We use entities in the regular expression when it would offend the xml parsing (ie. we're looking for `<font ...>` but we tell it to look for `&lt;font ...&gt;`
@@ -113,7 +113,7 @@ Let's say that you want to group your calendar items in a summary type view of t
 <xsl:stylesheet 
   xmlns:xsl="http://www.w3.org/1999/XSL/Transform" 
   xmlns:ff="http://www.w3.org/2005/Atom" 
-  xmlns:fn="http://concerto.functions" 
+  xmlns:fn="http://schemas.concerto-signage.org/functions" 
   version="1.0" 
   exclude-result-prefixes="fn">
 
